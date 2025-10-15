@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Digital Book Shelf',
+          title: 'Travel Saudi',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
           initialRoute: AppRoutes.splashScreen,
