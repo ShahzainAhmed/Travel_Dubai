@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const Color kBackgroundColor = Color(0xffeeecec);
+  static const Color kWhiteColor = Colors.white;
   static const Color kBlackColor = Colors.black;
   static const Color kGreyColor = Color(0xffaba9a9);
   static const Color kTransparentColor = Colors.transparent;
