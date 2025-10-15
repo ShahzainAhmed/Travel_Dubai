@@ -7,15 +7,19 @@ import 'package:travel_saudii/resources/app_typography.dart';
 
 class SwipeCards extends StatelessWidget {
   final Color color;
-  const SwipeCards({super.key, required this.color});
+
+  const SwipeCards({
+    super.key,
+    required this.color,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 6.h),
-        height: 380.h,
-        width: Get.width,
+        height: 400.h,
+        width: 300.w,
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(30),
@@ -35,9 +39,11 @@ class SwipeCards extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(25),
                 image: DecorationImage(
-                    image: AssetImage(AppAssets.background), fit: BoxFit.cover),
+                  image: AssetImage(AppAssets.background),
+                  fit: BoxFit.cover,
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),

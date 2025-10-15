@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
           title: 'Travel Saudi',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
-          initialRoute: AppRoutes.onboardingScreen,
+          initialRoute: AppRoutes.homeScreen,
         );
       },
     );
