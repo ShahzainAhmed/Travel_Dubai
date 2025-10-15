@@ -1,32 +1,73 @@
-import 'dart:ui';
+// ignore_for_file: deprecated_member_use
 
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:swipe_deck/swipe_deck.dart';
 import 'package:travel_saudii/resources/app_assets.dart';
-import 'package:travel_saudii/resources/app_colors.dart';
 import 'package:travel_saudii/resources/app_typography.dart';
 import 'package:travel_saudii/view/home/widgets/swipe_cards.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _currentIndex = 0;
+
+  final List<String> cardImages = [
+    AppAssets.pic1,
+    AppAssets.pic2,
+    AppAssets.pic3,
+    AppAssets.pic4,
+    AppAssets.pic5,
+  ];
+
+  @override
   Widget build(BuildContext context) {
+    List<Widget> cards =
+        cardImages.map((image) => SwipeCards(image: image)).toList();
+
     return Scaffold(
       body: Stack(
         children: [
-          // Blurred background image
-          SizedBox(
-            height: Get.height,
-            width: Get.width,
-            child: ImageFiltered(
-              imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-              child: Image.asset(
-                AppAssets.background,
-                fit: BoxFit.cover,
+          // Dynamic background image that changes with swipe
+          // place this where your AnimatedSwitcher background is
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 500),
+            child: ClipRect(
+              key: ValueKey<String>(cardImages[_currentIndex]),
+              child: Stack(
+                children: [
+                  Transform.scale(
+                    scale: 1.3,
+                    origin: Offset(0, 0),
+                    child: SizedBox(
+                      height: Get.height,
+                      width: Get.width,
+                      child: ImageFiltered(
+                        imageFilter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                        child: Image.asset(
+                          cardImages[_currentIndex],
+                          fit: BoxFit.cover,
+                          width: Get.width,
+                          height: Get.height,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // subtle overlay to mask any tiny residual edges
+                  Container(
+                    height: Get.height,
+                    width: Get.width,
+                    color: Colors.black.withOpacity(0.18),
+                  ),
+                ],
               ),
             ),
           ),
@@ -39,12 +80,9 @@ class HomeScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Icon(Icons.person),
-                    Text(
-                      'Pick your future.',
-                      style: AppTypography.kMedium16,
-                    ),
-                    Icon(Icons.notifications),
+                    const Icon(Icons.person),
+                    Text('Pick your future.', style: AppTypography.kMedium16),
+                    const Icon(Icons.notifications),
                   ],
                 ),
               ),
@@ -53,8 +91,21 @@ class HomeScreen extends StatelessWidget {
                   backCardOffset: const Offset(0, -50),
                   numberOfCardsDisplayed: cards.length,
                   cardsCount: cards.length,
-                  cardBuilder: (context, index, horizontalOffsetPercentage,
-                      verticalOffsetPercentage) {
+                  onSwipe: (previousIndex, currentIndex, direction) {
+                    if (currentIndex != null &&
+                        currentIndex < cardImages.length) {
+                      setState(() {
+                        _currentIndex = currentIndex;
+                      });
+                    }
+                    return true;
+                  },
+                  cardBuilder: (
+                    context,
+                    index,
+                    horizontalOffsetPercentage,
+                    verticalOffsetPercentage,
+                  ) {
                     return cards[index];
                   },
                 ),
@@ -66,10 +117,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
-List cards = [
-  SwipeCards(color: AppColors.kRedColor),
-  SwipeCards(color: AppColors.kBlueColor),
-  SwipeCards(color: AppColors.kOrangeColor),
-  SwipeCards(color: AppColors.kGenreColor7),
-];

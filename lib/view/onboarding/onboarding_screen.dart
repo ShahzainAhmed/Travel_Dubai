@@ -30,7 +30,7 @@ class OnboardingScreen extends StatelessWidget {
             children: [
               Center(
                 child: Text(
-                  'Welcome \nto Saudi',
+                  'Welcome to \nDubai',
                   style: AppTypography.kExtraBold30
                       .copyWith(color: AppColors.kWhiteColor),
                   textAlign: TextAlign.center,

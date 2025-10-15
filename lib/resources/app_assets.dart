@@ -1,10 +1,16 @@
 class AppAssets {
+  // Splash Video
+  static const splashVideo = 'assets/splash.mp4';
   // Logo
   static const appLogo = 'assets/app_logo.png';
 
   // Shelf
   static const background = 'assets/background.jpeg';
 
-  // Design
-  static const book1 = 'assets/book1.jpg';
+  // Pictures
+  static const pic1 = 'assets/pic1.jpg';
+  static const pic2 = 'assets/pic2.jpg';
+  static const pic3 = 'assets/pic3.jpg';
+  static const pic4 = 'assets/pic4.jpg';
+  static const pic5 = 'assets/pic5.jpg';
 }
