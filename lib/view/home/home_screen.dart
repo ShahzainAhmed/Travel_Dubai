@@ -65,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Container(
                     height: Get.height,
                     width: Get.width,
-                    color: Colors.black.withOpacity(0.18),
+                    color: Colors.black.withOpacity(0.15),
                   ),
                 ],
               ),
