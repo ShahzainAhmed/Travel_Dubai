@@ -13,6 +13,5 @@ class AppPages {
     GetPage(name: AppRoutes.splashScreen, page: () => const SplashScreen()),
     GetPage(name: AppRoutes.homeScreen, page: () => const HomeScreen()),
     GetPage(name: AppRoutes.detailScreen, page: () => const DetailScreen()),
-    // GetPage(name: AppRoutes.previewScreen, page: () => const PreviewScreen()),
   ];
 }

@@ -72,10 +72,20 @@ class _SplashScreenState extends State<SplashScreen> {
 
                 // Apply blur only when video ends
                 if (_videoEnded)
-                  BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+                  Align(
+                    alignment: Alignment.bottomCenter,
                     child: Container(
-                      color: AppColors.kBlackColor.withOpacity(0.5),
+                      height: 400.h,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.center,
+                          colors: [
+                            AppColors.kBlackColor.withOpacity(0.0),
+                            AppColors.kBlackColor.withOpacity(0.9),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
 
@@ -109,14 +119,22 @@ class _SplashScreenState extends State<SplashScreen> {
                             height: 40.h,
                             width: Get.width * 0.6,
                             decoration: BoxDecoration(
-                              color: AppColors.kBlackColor,
-                              borderRadius: BorderRadius.circular(50),
-                            ),
+                                color: AppColors.kWhiteColor,
+                                borderRadius: BorderRadius.circular(50.r),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color:
+                                        AppColors.kOrangeColor.withOpacity(0.9),
+                                    blurRadius: 10.r,
+                                    offset: const Offset(0, 10),
+                                    spreadRadius: 1,
+                                  )
+                                ]),
                             child: Center(
                               child: Text(
                                 "Get Started",
                                 style: AppTypography.kBold14
-                                    .copyWith(color: AppColors.kWhiteColor),
+                                    .copyWith(color: AppColors.kBlackColor),
                               ),
                             ),
                           ),

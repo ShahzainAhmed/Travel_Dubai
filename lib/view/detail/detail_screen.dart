@@ -5,7 +5,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:travel_saudii/resources/app_assets.dart';
+import 'package:travel_saudii/models/card_model.dart';
 import 'package:travel_saudii/resources/app_colors.dart';
 import 'package:travel_saudii/resources/app_typography.dart';
 
@@ -14,6 +14,7 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final CardModel cardData = Get.arguments as CardModel;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -28,11 +29,11 @@ class DetailScreen extends StatelessWidget {
       body: Stack(
         children: [
           Container(
-            height: Get.height / 1.5,
+            height: Get.height,
             width: Get.width,
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(AppAssets.pic1),
+                image: AssetImage(cardData.image),
                 fit: BoxFit.cover,
               ),
             ),
@@ -41,11 +42,12 @@ class DetailScreen extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             child: ClipRRect(
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
                 child: Container(
-                  padding: EdgeInsets.only(left: 20.w, right: 20.w, top: 60.h),
-                  height: 280.h,
+                  padding: EdgeInsets.only(left: 20.w, right: 90.w, top: 10.h),
+                  height: 160.h,
                   width: Get.width,
+                  // color: AppColors.kRedColor,
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
@@ -60,13 +62,14 @@ class DetailScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Dubai",
+                        cardData.title,
                         style: AppTypography.kBold32
                             .copyWith(color: AppColors.kWhiteColor),
                       ),
+                      SizedBox(height: 10.h),
                       Text(
-                        "A destination where you all can love the beautiful sights of Dubai.",
-                        style: AppTypography.kLight14
+                        cardData.description,
+                        style: AppTypography.kLight12
                             .copyWith(color: AppColors.kGreyColor),
                       )
                     ],
