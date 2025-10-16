@@ -107,12 +107,12 @@ class _SplashScreenState extends State<SplashScreen> {
                         ),
                         SizedBox(height: 10.h),
                         Text(
-                          'Enjoy your stay in the future \nand invest in shaping it',
+                          'Enjoy your stay in the future',
                           style: AppTypography.kMedium12
                               .copyWith(color: AppColors.kWhiteColor),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(height: 20.h),
+                        SizedBox(height: 30.h),
                         Bounce(
                           onTap: () => Get.toNamed(AppRoutes.homeScreen),
                           child: Container(
@@ -123,10 +123,10 @@ class _SplashScreenState extends State<SplashScreen> {
                                 borderRadius: BorderRadius.circular(50.r),
                                 boxShadow: [
                                   BoxShadow(
-                                    color:
-                                        AppColors.kOrangeColor.withOpacity(0.9),
-                                    blurRadius: 10.r,
-                                    offset: const Offset(0, 10),
+                                    color: AppColors.kGenreColor14
+                                        .withOpacity(0.9),
+                                    blurRadius: 20.r,
+                                    offset: const Offset(0, 0),
                                     spreadRadius: 1,
                                   )
                                 ]),
