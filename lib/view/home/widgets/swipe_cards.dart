@@ -19,12 +19,16 @@ class SwipeCards extends StatelessWidget {
     return Center(
       child: GestureDetector(
         onTap: onTap,
-        child: Container(
-          height: 400.h,
-          width: 300.w,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(25),
-            image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
+        child: Hero(
+          tag: image,
+          child: Container(
+            height: 400.h,
+            width: 300.w,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(25),
+              image:
+                  DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
+            ),
           ),
         ),
       ),

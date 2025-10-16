@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Container(
                     height: Get.height,
                     width: Get.width,
-                    color: AppColors.kBlackColor.withOpacity(0.15),
+                    color: AppColors.kBlackColor.withOpacity(0.3),
                   ),
                 ],
               ),
@@ -76,20 +76,17 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: EdgeInsets.only(left: 20.w, right: 20.w, top: 70.h),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.person, color: AppColors.kWhiteColor),
                     Text(cardList[_currentIndex].title,
-                        style: AppTypography.kBold16
+                        style: AppTypography.kExtraBold20
                             .copyWith(color: AppColors.kWhiteColor)),
-                    const Icon(Icons.notifications,
-                        color: AppColors.kWhiteColor),
                   ],
                 ),
               ),
               Flexible(
                 child: CardSwiper(
-                  backCardOffset: const Offset(0, -50),
+                  backCardOffset: const Offset(0, -40),
                   numberOfCardsDisplayed: cards.length,
                   cardsCount: cards.length,
                   onSwipe: (previousIndex, currentIndex, direction) {
