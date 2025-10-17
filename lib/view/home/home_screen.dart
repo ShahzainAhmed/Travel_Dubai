@@ -26,6 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     List<Widget> cards = cardList
         .map((card) => SwipeCards(
               image: card.image,
+              category: card.category,
               onTap: () {
                 Get.toNamed(AppRoutes.detailScreen, arguments: card);
               },
@@ -78,9 +79,24 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(cardList[_currentIndex].title,
-                        style: AppTypography.kExtraBold20
-                            .copyWith(color: AppColors.kWhiteColor)),
+                    Text(
+                      cardList[_currentIndex].title,
+                      style: AppTypography.kExtraBold22.copyWith(
+                        color: AppColors.kWhiteColor,
+                        shadows: [
+                          Shadow(
+                            offset: Offset(2, 2),
+                            blurRadius: 4,
+                            color: AppColors.kBlackColor.withOpacity(0.6),
+                          ),
+                          Shadow(
+                            offset: Offset(-1, -1),
+                            blurRadius: 3,
+                            color: AppColors.kWhiteColor.withOpacity(0.2),
+                          ),
+                        ],
+                      ),
+                    )
                   ],
                 ),
               ),

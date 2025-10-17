@@ -156,6 +156,9 @@ class AppTypography {
   static TextStyle get kExtraBold20 =>
       GoogleFonts.poppins(fontSize: 20.sp, fontWeight: FontWeight.w700);
 
+  static TextStyle get kExtraBold22 =>
+      GoogleFonts.poppins(fontSize: 22.sp, fontWeight: FontWeight.w700);
+
   static TextStyle get kExtraBold28 =>
       GoogleFonts.poppins(fontSize: 28.sp, fontWeight: FontWeight.w700);
 

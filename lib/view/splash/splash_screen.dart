@@ -114,7 +114,7 @@ class _SplashScreenState extends State<SplashScreen> {
                         ),
                         SizedBox(height: 30.h),
                         Bounce(
-                          onTap: () => Get.toNamed(AppRoutes.homeScreen),
+                          onTap: () => Get.offAllNamed(AppRoutes.homeScreen),
                           child: Container(
                             height: 40.h,
                             width: Get.width * 0.6,
