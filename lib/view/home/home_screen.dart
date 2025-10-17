@@ -26,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     List<Widget> cards = cardList
         .map((card) => SwipeCards(
               image: card.image,
-              category: card.category,
+              price: card.price,
               onTap: () {
                 Get.toNamed(AppRoutes.detailScreen, arguments: card);
               },
@@ -49,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       height: Get.height,
                       width: Get.width,
                       child: ImageFiltered(
-                        imageFilter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+                        imageFilter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
                         child: Image.asset(
                           cardList[_currentIndex].image,
                           fit: BoxFit.cover,
@@ -61,11 +61,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
 
                   // subtle overlay to mask any tiny residual edges
-                  Container(
-                    height: Get.height,
-                    width: Get.width,
-                    color: AppColors.kBlackColor.withOpacity(0.3),
-                  ),
+                  // Container(
+                  //   height: Get.height,
+                  //   width: Get.width,
+                  //   color: AppColors.kBlackColor.withOpacity(0.1),
+                  // ),
                 ],
               ),
             ),
@@ -75,34 +75,30 @@ class _HomeScreenState extends State<HomeScreen> {
           Column(
             children: [
               Padding(
-                padding: EdgeInsets.only(left: 20.w, right: 20.w, top: 70.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      cardList[_currentIndex].title,
-                      style: AppTypography.kExtraBold22.copyWith(
-                        color: AppColors.kWhiteColor,
-                        shadows: [
-                          Shadow(
-                            offset: Offset(2, 2),
-                            blurRadius: 4,
-                            color: AppColors.kBlackColor.withOpacity(0.6),
-                          ),
-                          Shadow(
-                            offset: Offset(-1, -1),
-                            blurRadius: 3,
-                            color: AppColors.kWhiteColor.withOpacity(0.2),
-                          ),
-                        ],
+                padding: EdgeInsets.only(left: 20.w, right: 20.w, top: 100.h),
+                child: Text(
+                  cardList[_currentIndex].title,
+                  style: AppTypography.kExtraBold24.copyWith(
+                    color: AppColors.kWhiteColor,
+                    shadows: [
+                      Shadow(
+                        offset: Offset(2, 2),
+                        blurRadius: 4,
+                        color: AppColors.kBlackColor.withOpacity(0.6),
                       ),
-                    )
-                  ],
+                      Shadow(
+                        offset: Offset(-1, -1),
+                        blurRadius: 3,
+                        color: AppColors.kWhiteColor.withOpacity(0.2),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+              SizedBox(height: 10.h),
               Flexible(
                 child: CardSwiper(
-                  backCardOffset: const Offset(0, -40),
+                  backCardOffset: const Offset(0, 28),
                   numberOfCardsDisplayed: cards.length,
                   cardsCount: cards.length,
                   onSwipe: (previousIndex, currentIndex, direction) {

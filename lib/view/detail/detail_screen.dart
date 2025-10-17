@@ -87,7 +87,6 @@ class _DetailScreenState extends State<DetailScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        // Title + Category
                         FadeInUp(
                           animate: animate,
                           delay: const Duration(milliseconds: 700),
@@ -97,7 +96,7 @@ class _DetailScreenState extends State<DetailScreen> {
                             children: [
                               Text(
                                 cardData.title,
-                                style: AppTypography.kBold26.copyWith(
+                                style: AppTypography.kBold22.copyWith(
                                   color: AppColors.kWhiteColor,
                                   height: 1.0,
                                 ),

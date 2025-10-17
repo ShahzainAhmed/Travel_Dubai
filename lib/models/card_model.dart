@@ -6,6 +6,7 @@ class CardModel {
   final String image;
   final double rating;
   final String category;
+  final String price;
 
   CardModel({
     required this.title,
@@ -13,6 +14,7 @@ class CardModel {
     required this.image,
     required this.rating,
     required this.category,
+    required this.price,
   });
 }
 
@@ -21,9 +23,10 @@ List<CardModel> cardList = [
     title: "Burj Khalifa",
     description:
         "The tallest building in the world, offering breathtaking 360° views of Dubai from its observation decks and a world-class dining experience at At.mosphere.",
-    image: AppAssets.pic1,
+    image: AppAssets.pic9,
     rating: 4.8,
     category: "Landmark",
+    price: "159",
   ),
   CardModel(
     title: "Dubai Frame",
@@ -32,6 +35,7 @@ List<CardModel> cardList = [
     image: AppAssets.pic2,
     rating: 4.6,
     category: "Landmark",
+    price: "48",
   ),
   CardModel(
     title: "The Dubai Mall",
@@ -40,14 +44,7 @@ List<CardModel> cardList = [
     image: AppAssets.pic3,
     rating: 4.7,
     category: "Shopping",
-  ),
-  CardModel(
-    title: "Dubai Marina",
-    description:
-        "A vibrant waterfront district filled with skyscrapers, yacht cruises, fine dining, and a stunning promenade perfect for evening walks.",
-    image: AppAssets.pic4,
-    rating: 4.5,
-    category: "Waterfront",
+    price: "159",
   ),
   CardModel(
     title: "Burj Al Arab",
@@ -56,5 +53,33 @@ List<CardModel> cardList = [
     image: AppAssets.pic5,
     rating: 4.9,
     category: "Luxury Hotel",
+    price: "159",
+  ),
+  CardModel(
+    title: "Miracle Garden",
+    description:
+        "A breathtaking outdoor floral wonderland, showcasing millions of blooming flowers arranged in stunning patterns and shapes.",
+    image: AppAssets.pic6,
+    rating: 4.7,
+    category: "Garden",
+    price: "100",
+  ),
+  CardModel(
+    title: "Museum of Future",
+    description:
+        "An architectural marvel and innovation hub, dedicated to showcasing futuristic concepts, cutting-edge technologies, and immersive exhibitions.",
+    image: AppAssets.pic7,
+    rating: 4.8,
+    category: "Museum",
+    price: "169",
+  ),
+  CardModel(
+    title: "Dubai Aquarium",
+    description:
+        "A mesmerizing underwater world inside Dubai Mall, home to thousands of aquatic animals, including sharks and rays, with walk-through tunnels.",
+    image: AppAssets.pic8,
+    rating: 4.6,
+    category: "Attraction",
+    price: "199",
   ),
 ];

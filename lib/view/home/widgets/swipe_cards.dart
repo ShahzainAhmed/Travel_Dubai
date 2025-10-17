@@ -7,22 +7,23 @@ import 'package:travel_saudii/resources/app_colors.dart';
 class SwipeCards extends StatelessWidget {
   final VoidCallback onTap;
   final String image;
-  final String category;
+  final String price;
 
   const SwipeCards({
     super.key,
     required this.image,
     required this.onTap,
-    required this.category,
+    required this.price,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Hero(
-          tag: image,
+    return GestureDetector(
+      onTap: onTap,
+      child: Hero(
+        tag: image,
+        child: Align(
+          alignment: Alignment.topCenter,
           child: Container(
             height: 400.h,
             width: 300.w,
@@ -37,12 +38,11 @@ class SwipeCards extends StatelessWidget {
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(25),
+              borderRadius: BorderRadius.circular(25.r),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
                   Image.asset(image, fit: BoxFit.cover),
-
                   // Subtle gradient overlay at the bottom
                   Align(
                     alignment: Alignment.bottomCenter,
@@ -62,28 +62,26 @@ class SwipeCards extends StatelessWidget {
                   ),
 
                   // Optional category tag
-                  // Positioned(
-                  //   bottom: 16.h,
-                  //   left: 16.w,
-                  //   child: Container(
-                  //     padding: EdgeInsets.symmetric(
-                  //       horizontal: 12.w,
-                  //       vertical: 6.h,
-                  //     ),
-                  //     decoration: BoxDecoration(
-                  //       color: Colors.white.withOpacity(0.8),
-                  //       borderRadius: BorderRadius.circular(20),
-                  //     ),
-                  //     child: Text(
-                  //       category,
-                  //       style: TextStyle(
-                  //         fontSize: 14.sp,
-                  //         fontWeight: FontWeight.w500,
-                  //         color: Colors.black,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
+                  Positioned(
+                    bottom: 16.h,
+                    left: 16.w,
+                    child: Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.7),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        "From AED $price",
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
