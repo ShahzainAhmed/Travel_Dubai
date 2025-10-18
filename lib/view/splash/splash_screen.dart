@@ -141,7 +141,7 @@ class _SplashScreenState extends State<SplashScreen> {
                                         .withOpacity(0.9),
                                     blurRadius: 20.r,
                                     offset: const Offset(0, 0),
-                                    spreadRadius: 1,
+                                    spreadRadius: 1.r,
                                   )
                                 ],
                               ),

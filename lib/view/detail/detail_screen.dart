@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:travel_dubai/models/card_model.dart';
 import 'package:travel_dubai/resources/app_colors.dart';
 import 'package:travel_dubai/resources/app_typography.dart';
+import 'package:travel_dubai/view/detail/book_button.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});
@@ -70,8 +71,8 @@ class _DetailScreenState extends State<DetailScreen> {
                   duration: const Duration(milliseconds: 700),
                   child: Container(
                     padding: EdgeInsets.only(
-                        left: 20.w, right: 20.w, top: 10, bottom: 20),
-                    height: 170.h,
+                        left: 20.w, right: 20.w, top: 10, bottom: 100),
+                    height: 200.h,
                     width: Get.width,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -159,10 +160,13 @@ class _DetailScreenState extends State<DetailScreen> {
                           animate: animate,
                           delay: const Duration(milliseconds: 1100),
                           duration: const Duration(milliseconds: 700),
-                          child: Text(
-                            cardData.description,
-                            style: AppTypography.kLight12
-                                .copyWith(color: AppColors.kGreyColor),
+                          child: Padding(
+                            padding: EdgeInsets.only(right: 60.w),
+                            child: Text(
+                              cardData.description,
+                              style: AppTypography.kLight12
+                                  .copyWith(color: AppColors.kGreyColor),
+                            ),
                           ),
                         ),
                       ],
@@ -173,6 +177,12 @@ class _DetailScreenState extends State<DetailScreen> {
             ),
           ),
         ],
+      ),
+      bottomSheet: FadeInUp(
+        animate: animate,
+        delay: const Duration(milliseconds: 1300),
+        duration: const Duration(milliseconds: 700),
+        child: BookButton(),
       ),
     );
   }

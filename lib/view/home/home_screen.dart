@@ -98,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(height: 10.h),
               Flexible(
                 child: CardSwiper(
-                  backCardOffset: const Offset(0, 28),
+                  backCardOffset: const Offset(0, 26),
                   numberOfCardsDisplayed: cards.length,
                   cardsCount: cards.length,
                   onSwipe: (previousIndex, currentIndex, direction) {
