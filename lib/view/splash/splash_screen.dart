@@ -1,8 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
-import 'dart:ui';
-
-import 'package:bounce/bounce.dart';
+import 'package:animate_do/animate_do.dart';
+import 'package:bounce/bounce.dart' as bounce;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -70,20 +69,24 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                 ),
 
-                // Apply blur only when video ends
+                // Apply gradient only when video ends
                 if (_videoEnded)
                   Align(
                     alignment: Alignment.bottomCenter,
-                    child: Container(
-                      height: 400.h,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.center,
-                          colors: [
-                            AppColors.kBlackColor.withOpacity(0.0),
-                            AppColors.kBlackColor.withOpacity(0.9),
-                          ],
+                    child: FadeInUp(
+                      delay: const Duration(milliseconds: 50),
+                      duration: const Duration(milliseconds: 700),
+                      child: Container(
+                        height: 400.h,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.center,
+                            colors: [
+                              AppColors.kGenreColor14.withOpacity(0.0),
+                              AppColors.kBlackColor.withOpacity(0.9),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -98,27 +101,38 @@ class _SplashScreenState extends State<SplashScreen> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         Center(
+                          child: FadeInUp(
+                            delay: const Duration(milliseconds: 100),
+                            duration: const Duration(milliseconds: 700),
+                            child: Text(
+                              'Welcome to \nDubai',
+                              style: AppTypography.kExtraBold30
+                                  .copyWith(color: AppColors.kWhiteColor),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 10.h),
+                        FadeInUp(
+                          delay: const Duration(milliseconds: 300),
+                          duration: const Duration(milliseconds: 700),
                           child: Text(
-                            'Welcome to \nDubai',
-                            style: AppTypography.kExtraBold30
+                            'Enjoy your stay in the future',
+                            style: AppTypography.kMedium12
                                 .copyWith(color: AppColors.kWhiteColor),
                             textAlign: TextAlign.center,
                           ),
                         ),
-                        SizedBox(height: 10.h),
-                        Text(
-                          'Enjoy your stay in the future',
-                          style: AppTypography.kMedium12
-                              .copyWith(color: AppColors.kWhiteColor),
-                          textAlign: TextAlign.center,
-                        ),
                         SizedBox(height: 30.h),
-                        Bounce(
+                        bounce.Bounce(
                           onTap: () => Get.offAllNamed(AppRoutes.homeScreen),
-                          child: Container(
-                            height: 40.h,
-                            width: Get.width * 0.6,
-                            decoration: BoxDecoration(
+                          child: FadeInUp(
+                            delay: const Duration(milliseconds: 500),
+                            duration: const Duration(milliseconds: 700),
+                            child: Container(
+                              height: 40.h,
+                              width: Get.width * 0.6,
+                              decoration: BoxDecoration(
                                 color: AppColors.kWhiteColor,
                                 borderRadius: BorderRadius.circular(50.r),
                                 boxShadow: [
@@ -129,12 +143,14 @@ class _SplashScreenState extends State<SplashScreen> {
                                     offset: const Offset(0, 0),
                                     spreadRadius: 1,
                                   )
-                                ]),
-                            child: Center(
-                              child: Text(
-                                "Get Started",
-                                style: AppTypography.kBold14
-                                    .copyWith(color: AppColors.kBlackColor),
+                                ],
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "Get Started",
+                                  style: AppTypography.kBold14
+                                      .copyWith(color: AppColors.kBlackColor),
+                                ),
                               ),
                             ),
                           ),
@@ -144,7 +160,9 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
               ],
             )
-          : const Center(child: CircularProgressIndicator()),
+          : const Center(
+              child: CircularProgressIndicator(color: AppColors.kBlackColor),
+            ),
     );
   }
 }
