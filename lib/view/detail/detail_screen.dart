@@ -5,9 +5,9 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:travel_saudii/models/card_model.dart';
-import 'package:travel_saudii/resources/app_colors.dart';
-import 'package:travel_saudii/resources/app_typography.dart';
+import 'package:travel_dubai/models/card_model.dart';
+import 'package:travel_dubai/resources/app_colors.dart';
+import 'package:travel_dubai/resources/app_typography.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});

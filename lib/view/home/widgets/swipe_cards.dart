@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:travel_saudii/resources/app_colors.dart';
+import 'package:travel_dubai/resources/app_colors.dart';
 
 class SwipeCards extends StatelessWidget {
   final VoidCallback onTap;

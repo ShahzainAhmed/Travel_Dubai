@@ -1,4 +1,4 @@
-name: travel_saudii
+name: travel_dubai
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -64,6 +64,7 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+  travel_saudii: any
 flutter:
 
   # The following line ensures that the Material Icons font is

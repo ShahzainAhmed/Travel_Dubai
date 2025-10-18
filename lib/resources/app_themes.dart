@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:travel_saudii/resources/app_colors.dart';
+import 'package:travel_dubai/resources/app_colors.dart';
 
 class AppThemes {
   static final ThemeData defaultTheme = ThemeData(

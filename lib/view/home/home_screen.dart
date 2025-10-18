@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:travel_saudii/models/card_model.dart';
-import 'package:travel_saudii/resources/app_colors.dart';
-import 'package:travel_saudii/resources/app_typography.dart';
-import 'package:travel_saudii/routes/app_routes.dart';
-import 'package:travel_saudii/view/home/widgets/swipe_cards.dart';
+import 'package:travel_dubai/models/card_model.dart';
+import 'package:travel_dubai/resources/app_colors.dart';
+import 'package:travel_dubai/resources/app_typography.dart';
+import 'package:travel_dubai/routes/app_routes.dart';
+import 'package:travel_dubai/view/home/widgets/swipe_cards.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

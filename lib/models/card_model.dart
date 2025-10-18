@@ -1,4 +1,4 @@
-import 'package:travel_saudii/resources/app_assets.dart';
+import 'package:travel_dubai/resources/app_assets.dart';
 
 class CardModel {
   final String title;
