@@ -30,7 +30,7 @@ Here are some screenshots of the application:
 
 | Splash Screen                                          | Home Screen                            | Detail Screen                                        
 | -------------------------------------------------- | ---------------------------------------------- | -------------------------------------------- |
-| <img src="screenshots/splash.png" width="200"> | <img src="screenshots/home.png" width="200"> | <img src="screenshots/detail.png" width="200"> | 
+| <img src="screenshots/splash.png" width="250"> | <img src="screenshots/home.png" width="250"> | <img src="screenshots/detail.png" width="250"> | 
 
 ### Preview:
 <div align="center">
