@@ -34,7 +34,7 @@ class BookButton extends StatelessWidget {
               child: Text(
             "Book Tickets Now",
             style: AppTypography.kExtraBold16
-                .copyWith(color: AppColors.kBackgroundColor),
+                .copyWith(color: AppColors.kWhiteColor),
           )),
         ),
       ),

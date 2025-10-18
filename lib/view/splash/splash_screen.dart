@@ -83,7 +83,7 @@ class _SplashScreenState extends State<SplashScreen> {
                             begin: Alignment.topCenter,
                             end: Alignment.center,
                             colors: [
-                              AppColors.kGenreColor14.withOpacity(0.0),
+                              AppColors.kGold.withOpacity(0.0),
                               AppColors.kBlackColor.withOpacity(0.9),
                             ],
                           ),
@@ -137,8 +137,7 @@ class _SplashScreenState extends State<SplashScreen> {
                                 borderRadius: BorderRadius.circular(50.r),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AppColors.kGenreColor14
-                                        .withOpacity(0.9),
+                                    color: AppColors.kGold.withOpacity(0.9),
                                     blurRadius: 20.r,
                                     offset: const Offset(0, 0),
                                     spreadRadius: 1.r,
