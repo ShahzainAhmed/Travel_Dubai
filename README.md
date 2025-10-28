@@ -1,7 +1,7 @@
 # Travel Dubai
 
 ## LinkedIn Post:
-https://www.linkedin.com/feed/update/urn:li:activity:7384126992108990464/
+https://www.linkedin.com/feed/update/urn:li:activity:7385600608793300992/
 
 ## App Structure
 
