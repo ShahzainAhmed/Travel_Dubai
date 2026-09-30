@@ -6,11 +6,11 @@ import 'package:travel_dubai/routes/app_pages.dart';
 import 'package:travel_dubai/routes/app_routes.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const TravelDubaiApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class TravelDubaiApp extends StatelessWidget {
+  const TravelDubaiApp({super.key});
 
   @override
   Widget build(BuildContext context) {
